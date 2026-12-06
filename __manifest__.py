@@ -4,7 +4,7 @@
     "branding and a link to the Red Barn client portal",
     "author": "Red Barn",
     "website": "https://www.mythinkredbarn.com",
-    "version": "19.0.1.0.1",
+    "version": "18.0.1.0.1",
     "category": "Hidden/Tools",
     "license": "LGPL-3",
     "depends": ["web_responsive"],

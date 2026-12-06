@@ -1,6 +1,6 @@
 # rb_web_responsive_brand
 
-Odoo 19 add-on for the OCA [`web_responsive`](https://github.com/OCA/web/tree/19.0/web_responsive)
+Odoo 18 add-on for the OCA [`web_responsive`](https://github.com/OCA/web/tree/18.0/web_responsive)
 module. It white-labels the full-screen apps menu with RBee Web branding.
 
 ## What it does
@@ -24,12 +24,14 @@ on load with
 This module swaps in a corrected copy of that template
 (`static/src/xml/web_responsive_apps_menu.xml`) through an asset `replace`
 directive in `__manifest__.py`. Its xpath matches either form of the check,
-so the module works on older and newer Odoo 19 builds alike. Once OCA fixes it upstream, remove that
+so the module works on older and newer Odoo 19 builds alike. On Odoo 18 the
+core uses `this.ui.isSmall`, which the same xpath matches, so the 18.0 branch
+carries the file unchanged (checked against `web_responsive` 18.0.1.0.8). Once OCA fixes it upstream, remove that
 directive and the copied file.
 
 ## Install
 
-1. Put this folder in an addons path, next to OCA `web` on the **19.0** branch.
+1. Put this folder in an addons path, next to OCA `web` on the **18.0** branch.
 2. Update the apps list, then install **RBee Web Branding for Web Responsive**
    (`rb_web_responsive_brand`); it pulls in `web_responsive`.
 
