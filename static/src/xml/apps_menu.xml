@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+    <!-- Brand header above the search bar of the full-screen apps menu -->
+    <t t-inherit="web_responsive.AppsMenu" t-inherit-mode="extension">
+        <xpath expr="//t[@t-slot='search_bar']" position="before">
+            <div class="rb_brand_header">
+                <img
+                    class="rb_brand_logo"
+                    src="/rb_web_responsive_brand/static/src/img/rbee_web_logo.png"
+                    alt="RBee Web"
+                />
+                <div class="rb_brand_portal">
+                    <span class="rb_brand_portal_text">
+                        Need a hand from the Red Barn team?
+                    </span>
+                    <a
+                        class="btn rb_brand_portal_btn"
+                        href="https://www.mythinkredbarn.com/web/login"
+                        target="_blank"
+                        rel="noopener"
+                    >
+                        <i class="fa fa-sign-in me-2" />Log in to your Red Barn portal
+                    </a>
+                </div>
+            </div>
+        </xpath>
+    </t>
+</templates>

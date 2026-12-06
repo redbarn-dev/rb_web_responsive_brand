@@ -1,0 +1,8 @@
+// Dark mode: neutral charcoal background.
+// The header card stays white so the black parts of the logo remain visible.
+:root {
+    .o_grid_apps_menu[data-theme="milk"],
+    .o_grid_apps_menu[data-theme="community"] {
+        --app-menu-background: linear-gradient(to bottom, #1c1c1b, #262523);
+    }
+}

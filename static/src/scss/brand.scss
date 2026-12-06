@@ -1,0 +1,91 @@
+// RBee Web brand colours, sampled from the logo
+$rb-gold: #e0b446;
+$rb-gold-dark: darken($rb-gold, 10%);
+$rb-black: #111111;
+
+// Apps menu background: replaces web_responsive's purple "milk" and
+// brand-primary "community" themes with a soft off-white gradient.
+:root {
+    .o_grid_apps_menu[data-theme="milk"],
+    .o_grid_apps_menu[data-theme="community"] {
+        --app-menu-background: linear-gradient(to bottom, #fdfdfc, #f2f1ee);
+    }
+}
+
+// Honeycomb strip pinned to the bottom of the apps menu, over the gradient.
+// It stays put while the app grid scrolls; the bottom padding lets the last
+// row of apps scroll clear of it.
+.o_grid_apps_menu .app-menu-container {
+    background:
+        url("/rb_web_responsive_brand/static/src/img/honeycomb.svg") left bottom / auto 200px repeat-x,
+        var(--app-menu-background);
+    padding-bottom: 160px;
+
+    @include media-breakpoint-down(sm) {
+        background-size: auto 130px, auto;
+        padding-bottom: 110px;
+    }
+}
+
+.o_grid_apps_menu__button:hover,
+.o_grid_apps_menu__button:focus {
+    color: $rb-gold-dark;
+}
+
+.rb_brand_header {
+    width: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 1rem;
+    background: #fff;
+    border-radius: 0.75rem;
+    border-bottom: 3px solid $rb-gold;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.rb_brand_logo {
+    height: 56px;
+    width: auto;
+}
+
+.rb_brand_portal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.rb_brand_portal_text {
+    color: $rb-black;
+    font-weight: 500;
+}
+
+.rb_brand_portal_btn {
+    background: $rb-gold;
+    border: 1px solid $rb-gold-dark;
+    color: $rb-black;
+    font-weight: 600;
+
+    &:hover,
+    &:focus {
+        background: $rb-black;
+        border-color: $rb-black;
+        color: $rb-gold;
+    }
+}
+
+@include media-breakpoint-down(sm) {
+    .rb_brand_header {
+        justify-content: center;
+        text-align: center;
+    }
+    .rb_brand_logo {
+        height: 44px;
+    }
+    .rb_brand_portal {
+        justify-content: center;
+    }
+}
