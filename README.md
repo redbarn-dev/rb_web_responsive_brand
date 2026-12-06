@@ -16,13 +16,15 @@ module. It white-labels the full-screen apps menu with RBee Web branding.
 ## Compatibility fix for web_responsive 19.0
 
 As of December 2026, OCA `web_responsive` 19.0 extends `web.NavBar.AppsMenu`
-with an xpath on `this.ui.isSmall`, but current Odoo 19 core uses
-`env.isSmall`. The web client crashes on load with
+with an xpath on `this.ui.isSmall`, but newer Odoo 19 core (seen on a
+March 2026 build) uses `env.isSmall`. On those builds the web client crashes
+on load with
 `Element '<xpath expr="//t[@t-if='this.ui.isSmall']" ...>' cannot be located`.
 
 This module swaps in a corrected copy of that template
 (`static/src/xml/web_responsive_apps_menu.xml`) through an asset `replace`
-directive in `__manifest__.py`. Once OCA fixes it upstream, remove that
+directive in `__manifest__.py`. Its xpath matches either form of the check,
+so the module works on older and newer Odoo 19 builds alike. Once OCA fixes it upstream, remove that
 directive and the copied file.
 
 ## Install
@@ -47,4 +49,3 @@ python3 tools/honeycomb.py static/src/img/honeycomb.svg
 ## License
 
 LGPL-3
-# rb_web_responsive_brand

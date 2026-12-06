@@ -3,8 +3,9 @@
      Copyright 2021 ITerra - Sergey Shebanin
      Copyright 2023 Onestein - Anjeel Haria
      Copyright 2023 Taras Shabaranskyi
-     Copyright 2026 Red Barn: copy of web_responsive apps_menu.xml with the
-     isSmall check updated for current Odoo 19 core (this.ui.isSmall -> env.isSmall).
+     Copyright 2026 Red Barn: copy of web_responsive apps_menu.xml whose xpath
+     matches the core isSmall check in both forms: older Odoo 19 core uses
+     this.ui.isSmall, newer core uses env.isSmall (env.isSmall exists in both).
      License LGPL-3.0 or later (http://www.gnu.org/licenses/lgpl). -->
 <templates>
     <t t-inherit="web.NavBar.AppsMenu" t-inherit-mode="extension">
@@ -12,7 +13,10 @@
         and the dropdown for the user where can logout
         we had to disable the lef sidebar to keep our web_resposive toggle button working
         and to keep the user dropdown in its original place -->
-        <xpath expr="//t[@t-if='env.isSmall']" position="attributes">
+        <xpath
+            expr="//t[@t-if='env.isSmall' or @t-if='this.ui.isSmall']"
+            position="attributes"
+        >
             <attribute name="t-if">false</attribute>
         </xpath>
         <!-- The kanban dropdown is replaced with the odoo default one
