@@ -2,7 +2,7 @@
 <templates>
     <!-- Brand header above the search bar of the full-screen apps menu -->
     <t t-inherit="web_responsive.AppsMenu" t-inherit-mode="extension">
-        <xpath expr="//t[@t-slot='search_bar']" position="before">
+        <xpath expr="//t[@t-call-slot='search_bar']" position="before">
             <div class="rb_brand_header">
                 <img
                     class="rb_brand_logo"

@@ -1,6 +1,6 @@
 # rb_web_responsive_brand
 
-Odoo 19 add-on for the OCA [`web_responsive`](https://github.com/OCA/web/tree/19.0/web_responsive)
+Odoo 20 add-on for the OCA [`web_responsive`](https://github.com/OCA/web/tree/20.0/web_responsive)
 module. It white-labels the full-screen apps menu with RBee Web branding.
 
 ## What it does
@@ -13,23 +13,9 @@ module. It white-labels the full-screen apps menu with RBee Web branding.
   "community" apps-menu themes get the same look.
 - Gold honeycomb strip pinned to the bottom of the apps menu.
 
-## Compatibility fix for web_responsive 19.0
-
-As of December 2026, OCA `web_responsive` 19.0 extends `web.NavBar.AppsMenu`
-with an xpath on `this.ui.isSmall`, but newer Odoo 19 core (seen on a
-March 2026 build) uses `env.isSmall`. On those builds the web client crashes
-on load with
-`Element '<xpath expr="//t[@t-if='this.ui.isSmall']" ...>' cannot be located`.
-
-This module swaps in a corrected copy of that template
-(`static/src/xml/web_responsive_apps_menu.xml`) through an asset `replace`
-directive in `__manifest__.py`. Its xpath matches either form of the check,
-so the module works on older and newer Odoo 19 builds alike. Once OCA fixes it upstream, remove that
-directive and the copied file.
-
 ## Install
 
-1. Put this folder in an addons path, next to OCA `web` on the **19.0** branch.
+1. Put this folder in an addons path, next to OCA `web` on the **20.0** branch.
 2. Update the apps list, then install **RBee Web Branding for Web Responsive**
    (`rb_web_responsive_brand`); it pulls in `web_responsive`.
 
